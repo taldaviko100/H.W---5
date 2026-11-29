@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120">
+  <rect x="20" y="15" width="110" height="90" rx="6" fill="#ed482f"/>
+  <rect x="270" y="15" width="110" height="90" rx="6" fill="#247cb5"/>
+  <path d="M145 60H250M233 44L250 60L233 76"
+        fill="none" stroke="#405d70" stroke-width="7"/>
+  <text x="75" y="68" text-anchor="middle"
+        font-family="Arial" font-size="22" fill="white">Body 1</text>
+  <text x="325" y="68" text-anchor="middle"
+        font-family="Arial" font-size="22" fill="white">Body 2</text>
+</svg>
