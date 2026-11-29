@@ -1,22 +1,15 @@
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (
-    QComboBox,
-    QFrame,
-    QHBoxLayout,
-    QLabel,
-    QPushButton,
-    QVBoxLayout,
-    QWidget,
-)
-
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget)
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from matplotlib.figure import Figure
 
 class GraphWindow(QWidget):
-    def __init__(self):
+    def __init__(self, main_window):
         super().__init__()
+        self.main_window = main_window
         self.setWindowTitle("Heat Transfer - Graphs")
         self.resize(700, 450)
         self.setupUI()
-
+        
     def setupUI(self):
         self.body_combo = QComboBox()
         self.body_combo.addItems(["Body 1", "Body 2"])
@@ -25,22 +18,15 @@ class GraphWindow(QWidget):
         self.clear_button = QPushButton("Clear")
         self.export_button = QPushButton("Export to CSV")
 
-        # The plotting widget will be added at the graph stage.
-        self.plot_area = QFrame()
-        self.plot_area.setMinimumSize(400, 300)
-        self.plot_area.setStyleSheet(
-            "background-color: white;"
-            "border: 1px solid gray;"
-        )
-        self.plot_layout = QVBoxLayout(self.plot_area)
+        self.draw_button.clicked.connect(self.draw_graph)
+        self.clear_button.clicked.connect(self.clear_graph)
 
-        time_label = QLabel("Time (s)")
-        time_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.figure = Figure(layout="constrained")
+        self.canvas = FigureCanvasQTAgg(self.figure)
+        self.axes = self.figure.add_subplot(111)
 
-        graph_panel = QVBoxLayout()
-        graph_panel.addWidget(QLabel("Temperature (°C)"))
-        graph_panel.addWidget(self.plot_area, 1)
-        graph_panel.addWidget(time_label)
+        self.axes.set_xlabel("Time (s)")
+        self.axes.set_ylabel("Temperature (°C)")
 
         controls_panel = QVBoxLayout()
         controls_panel.addWidget(QLabel("Select body"))
@@ -53,5 +39,28 @@ class GraphWindow(QWidget):
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(20, 20, 20, 20)
         main_layout.setSpacing(15)
-        main_layout.addLayout(graph_panel, 1)
+        main_layout.addWidget(self.canvas, 1)
         main_layout.addLayout(controls_panel)
+
+    def draw_graph(self):
+        if len(self.main_window.time_history) == 0:
+            return
+
+        if self.body_combo.currentIndex() == 0:
+            temperatures = self.main_window.body1_temp_history
+            body_name = "Body 1"
+            line_color = "red"
+        else:
+            temperatures = self.main_window.body2_temp_history
+            body_name = "Body 2"
+            line_color = "blue"
+
+        self.axes.plot(self.main_window.time_history, temperatures, label=body_name, color=line_color,)
+        self.axes.legend()
+        self.canvas.draw()
+
+    def clear_graph(self):
+        self.axes.clear()
+        self.axes.set_xlabel("Time (s)")
+        self.axes.set_ylabel("Temperature (°C)")
+        self.canvas.draw()

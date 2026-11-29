@@ -11,7 +11,7 @@ class HeatTransfer(QWidget):
         self.setWindowTitle("Heat Transfer")
         self.resize(850, 450)
         self.about_window = AboutWindow()
-        self.graph_window = GraphWindow()
+        self.graph_window = GraphWindow(self)
         self.time_step = 0.01
         self.time = 0
 
