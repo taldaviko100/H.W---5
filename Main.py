@@ -36,7 +36,7 @@ class HeatTransfer(QWidget):
 
         self.conductivity = QDoubleSpinBox()
         self.conductivity.setDecimals(2)
-        self.conductivity.setRange(0.01, 10000)
+        self.conductivity.setRange(0.01, 5)
         self.conductivity.setValue(1)
         self.conductivity.setSuffix(" J/(s·°C)")
 
@@ -150,6 +150,11 @@ class HeatTransfer(QWidget):
         self.left_body.setStyleSheet(f"background-color: rgb({left_red}, 0, 0); " "border-radius: 5px;")
         self.right_body.setStyleSheet(f"background-color: rgb({right_red}, 0, 0); " "border-radius: 5px;")
 
+    def closeEvent(self, event):
+        self.timer.stop()
+        self.graph_window.close()
+        self.about_window.close()
+
     def create_body_panel(self, title, initial_temperature):
         title_label = QLabel(title)
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -166,13 +171,13 @@ class HeatTransfer(QWidget):
 
         mass = QDoubleSpinBox()
         mass.setDecimals(2)
-        mass.setRange(0.01, 10000)
+        mass.setRange(1, 10000)
         mass.setValue(10)
         mass.setSuffix(" kg")
 
         heat_capacity = QDoubleSpinBox()
         heat_capacity.setDecimals(2)
-        heat_capacity.setRange(0.01, 100000)
+        heat_capacity.setRange(0.10, 100000)
         heat_capacity.setValue(0.4)
         heat_capacity.setSuffix(" J/(kg·°C)")
 
