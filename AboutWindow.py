@@ -1,9 +1,7 @@
 from pathlib import Path
-
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
-
 
 class AboutWindow(QWidget):
     def __init__(self):
@@ -13,10 +11,7 @@ class AboutWindow(QWidget):
 
         title = QLabel("Heat Transfer")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet(
-            "font-size: 24px;"
-            "font-weight: bold;"
-        )
+        title.setStyleSheet("font-size: 24px;" "font-weight: bold;")
 
         image_path = Path(__file__).with_name("heat_transfer.svg")
 
@@ -33,10 +28,9 @@ class AboutWindow(QWidget):
         )
         description.setWordWrap(True)
 
-        # We will add your repository URL after creating it.
-        self.github_label = QLabel(
-            "GitHub repository: to be added."
-        )
+        self.github_label = QLabel('<a href="https://github.com/taldaviko100/H.W---5">' 'Project on GitHub</a>')
+        self.github_label.setOpenExternalLinks(True)
+        self.github_label.setStyleSheet("font-size: 20px;")
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 20, 20, 20)
