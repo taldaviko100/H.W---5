@@ -1,3 +1,4 @@
+import os
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget)
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
@@ -17,6 +18,7 @@ class GraphWindow(QWidget):
         self.draw_button = QPushButton("Draw")
         self.clear_button = QPushButton("Clear")
         self.export_button = QPushButton("Export to CSV")
+        self.export_button.clicked.connect(self.export_to_csv)
 
         self.draw_button.clicked.connect(self.draw_graph)
         self.clear_button.clicked.connect(self.clear_graph)
@@ -64,3 +66,18 @@ class GraphWindow(QWidget):
         self.axes.set_xlabel("Time (s)")
         self.axes.set_ylabel("Temperature (°C)")
         self.canvas.draw()
+
+    def export_to_csv(self):
+        if len(self.main_window.time_history) == 0:
+            return
+
+        with open("heat_transfer_results.csv", "w") as f:
+            f.write("Time (s),Body 1 Temperature (C),Body 2 Temperature (C)\n")
+
+            for index in range(len(self.main_window.time_history)):
+                time = self.main_window.time_history[index]
+                temperature1 = self.main_window.body1_temp_history[index]
+                temperature2 = self.main_window.body2_temp_history[index]
+
+                f.write(f"{time},{temperature1},{temperature2}\n")
+        os.startfile("heat_transfer_results.csv")
